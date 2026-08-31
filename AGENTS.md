@@ -86,6 +86,7 @@ agent-plugins/
 │   │               └── run_functional_evals.py
 │   ├── validate-cross-refs.cjs
 │   └── ...
+├── CODEOWNERS                    # Review ownership (repo root)
 ├── mise.toml                     # Tool versions and tasks
 ├── dprint.json
 ├── .markdownlint-cli2.yaml
