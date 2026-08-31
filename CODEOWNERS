@@ -46,4 +46,4 @@ tools/evals/databases-on-aws        @awslabs/agent-plugins-admins @awslabs/agent
 
 ## File must end with CODEOWNERS file
 
-.github/CODEOWNERS                  @awslabs/agent-plugins-admins
+CODEOWNERS                          @awslabs/agent-plugins-admins

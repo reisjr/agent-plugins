@@ -11,7 +11,7 @@ This guide covers workflows, responsibilities, and tooling for repository review
 | `@awslabs/agent-plugins-admins`      | Everything                     | Repo settings, CI/CD, schemas, tooling, CODEOWNERS, releases |
 | `@awslabs/agent-plugins-maintainers` | Everything (default reviewers) | PR review, triage, community engagement                      |
 
-Admins own all configuration and infrastructure files explicitly. Both teams are defined in [CODEOWNERS](../.github/CODEOWNERS) on the default `*` pattern.
+Admins own all configuration and infrastructure files explicitly. Both teams are defined in [CODEOWNERS](../CODEOWNERS) on the default `*` pattern.
 
 ### Plugin Teams
 
