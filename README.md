@@ -175,6 +175,78 @@ Replace `deploy-on-aws` with any plugin name from the table above (e.g., `aws-se
 
 For issues with the conversion tool, please report them at [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin/issues).
 
+## Uninstallation
+
+Uninstalling removes the plugins (agent skills, MCP servers, hooks, and references) from your agent. It does not delete any AWS resources that were created while using them — remove those separately (for example, `cdk destroy` or deleting the CloudFormation stack).
+
+### Claude Code
+
+#### Uninstall a plugin
+
+```bash
+/plugin uninstall amazon-location-service@agent-plugins-for-aws
+```
+
+Repeat for every plugin you installed, replacing the plugin name (for example, `aws-amplify`, `aws-serverless`, `codebase-documentor-for-aws`, `databases-on-aws`, `deploy-on-aws`, `sagemaker-ai`).
+
+You can also do it interactively:
+
+- Run `/plugin`
+- Use your right arrow to navigate to the `Installed` tab
+- Select the plugin, press enter, then select `Uninstall`
+
+#### Remove the marketplace
+
+Once no plugin from this marketplace is installed, remove the marketplace itself:
+
+```bash
+/plugin marketplace remove agent-plugins-for-aws
+```
+
+#### Clean up leftover state (optional)
+
+If plugins or agent skills still appear after uninstalling, exit Claude Code and clear the cached marketplace data:
+
+```bash
+# On macOS/Linux
+rm -rf ~/.claude/plugins/cache
+```
+
+Then remove any remaining entries for this marketplace and its plugins from:
+
+- `~/.claude/plugins/installed_plugins.json` — installed plugins (version, install path, scope)
+- `~/.claude/plugins/known_marketplaces.json` — known marketplaces (sources, URLs)
+
+If you enabled the plugins for a project, also drop them from the `enabledPlugins` block in that project's `.claude/settings.json`.
+
+Start a new session (`claude`) and confirm with `/plugin marketplace list`, `/plugin list`, `/skills`, and `/mcp`.
+
+### Codex
+
+1. Open the plugin directory in Codex, choose the `Agent Plugins for AWS` marketplace, and uninstall the plugins you installed.
+2. Restart Codex.
+3. If you no longer want Codex to discover the repo-local marketplace, close the repository in Codex or delete your local clone.
+
+### Cursor
+
+- Open Cursor Settings
+- Navigate to `Plugins -> Installed`
+- Select the AWS plugin you want to remove and click `Remove` (do this for each scope where you installed it)
+
+### Kiro (experimental)
+
+The conversion CLI copies files into `.kiro/`, so uninstalling means deleting what it wrote:
+
+```bash
+# Project scope (from the directory where you ran the install)
+rm -rf .kiro/skills/deploy-on-aws
+
+# Global scope
+rm -rf ~/.kiro/skills/deploy-on-aws
+```
+
+Replace `deploy-on-aws` with the plugin you converted, and remove the plugin's MCP servers from `.kiro/settings/mcp.json` (or `~/.kiro/settings/mcp.json` for global scope). Restart Kiro afterwards.
+
 ## amazon-location-service
 
 Guides developers through adding maps, places search, geocoding, routing, and other geospatial features with Amazon Location Service, including authentication setup, SDK integration, and best practices.
